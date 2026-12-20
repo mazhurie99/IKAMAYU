@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>IKAMAYU - Social Media</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7fa;color:#20202a;font-family:Arial,sans-serif;padding-bottom:75px}
+header{height:62px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 17px;position:sticky;top:0;z-index:5;border-bottom:1px solid #eee}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px;color:#5546d9}
+.headbtn{border:0;background:white;font-size:24px;padding:8px;cursor:pointer}
+.stories{display:flex;gap:15px;padding:15px;overflow-x:auto;background:white}
+.story{text-align:center;min-width:65px;font-size:11px}
+.story img{width:57px;height:57px;border-radius:50%;object-fit:cover;padding:3px;border:2px solid #7958e8}
+.post{background:white;margin:12px 0;border-radius:13px;overflow:hidden}
+.user{display:flex;align-items:center;gap:10px;padding:12px}
+.avatar{width:39px;height:39px;border-radius:50%;object-fit:cover}
+.username{font-weight:bold;font-size:14px}
+.location{font-size:11px;color:#888;margin-top:3px}
+.postmedia{width:100%;max-height:470px;object-fit:cover;display:block;background:#eee}
+.actions{display:flex;align-items:center;gap:16px;padding:12px}
+.actions button{border:0;background:none;font-size:24px;cursor:pointer}
+.actions .save{margin-left:auto}
+.caption{padding:0 14px 15px;font-size:14px;line-height:1.5}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:65px;background:white;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:center;z-index:10}
+.bottom button{border:0;background:none;font-size:23px;color:#777;cursor:pointer}
+.bottom button.active{color:#6049df}
+.page{max-width:600px;margin:auto}
+h3{padding:0 15px;font-size:16px}
+.profile{text-align:center;background:white;padding:25px 15px}
+.profile img{width:85px;height:85px;border-radius:50%;object-fit:cover}
+.profile button,.primary{background:#6049df;color:white;border:0;padding:11px 20px;border-radius:9px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover}
+.hidden{display:none}
+.uploadbox{background:white;padding:25px;margin:15px;border-radius:15px}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">IKAMAYU</div>
+ <div>
+  <button class="headbtn" onclick="showPage('search')">⌕</button>
+  <button class="headbtn" onclick="showPage('upload')">＋</button>
+ </div>
+</header>
+
+<div class="page">
+<section id="home">
+ <div class="stories" id="stories">
+  <div class="story"><img src="https://i.pravatar.cc/100?img=12"><p>My Story</p></div>
+  <div class="story"><img src="https://i.pravatar.cc/100?img=22"><p>Andi</p></div>
+  <div class="story"><img src="https://i.pravatar.cc/100?img=32"><p>Sinta</p></div>
+  <div class="story"><img src="https://i.pravatar.cc/100?img=44"><p>Rina</p></div>
+  <div class="story"><img src="https://i.pravatar.cc/100?img=55"><p>Budi</p></div>
+ </div>
+ <h3>Untuk Kamu ✨</h3>
+ <div id="feed">
+  <article class="post">
+   <div class="user">
+    <img class="avatar" src="https://i.pravatar.cc/100?img=12">
+    <div><div class="username">IKAMAYU Official</div><div class="location">Indonesia</div></div>
+   </div>
+   <img class="postmedia" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900" alt="Pemandangan alam">
+   <div class="actions">
+    <button onclick="like(this)">♡</button>
+    <button onclick="comment()">♧</button>
+    <button onclick="sharePost()">➤</button>
+    <button class="save" onclick="savePost(this)">♧</button>
+   </div>
+   <div class="caption"><b>IKAMAYU Official</b> Selamat datang di IKAMAYU! Bagikan momen terbaikmu bersama teman-teman. 💜</div>
+  </article>
+ </div>
+</section>
+
+<section id="explore" class="hidden">
+ <h3>Jelajahi IKAMAYU</h3>
+ <input placeholder="Cari video, foto atau pengguna..." id="searchInput">
+ <div class="grid" id="exploreGrid">
+  <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400">
+  <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400">
+  <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400">
+ </div>
+</section>
+
+<section id="upload" class="hidden">
+ <div class="uploadbox">
+  <h2>Buat Postingan ＋</h2>
+  <p>Pilih foto atau video dari galeri HP kamu.</p>
+  <input type="file" id="mediaInput" accept="image/*,video/*">
+  <textarea id="captionInput" placeholder="Tulis cerita kamu..."></textarea>
+  <button class="primary" onclick="publish()">Bagikan Postingan</button>
+  <div id="preview"></div>
+ </div>
+</section>
+
+<section id="activity" class="hidden">
+ <h3>Aktivitas</h3>
+ <div class="uploadbox">💜 Selamat datang di IKAMAYU! Aktivitas kamu akan tampil di sini.</div>
+</section>
+
+<section id="profile" class="hidden">
+ <div class="profile">
+  <img src="https://i.pravatar.cc/150?img=12">
+  <h2>Pengguna IKAMAYU</h2>
+  <p>Selamat datang di profil saya 💜</p>
+  <p>0 Postingan &nbsp; 0 Followers &nbsp; 0 Following</p>
+  <button onclick="editProfile()">Edit Profil</button>
+ </div>
+ <h3>Postingan Saya</h3>
+ <div class="grid" id="myGrid"></div>
+</section>
+
+<section id="search" class="hidden">
+ <h3>Cari di IKAMAYU</h3>
+ <input placeholder="Cari pengguna atau konten...">
+ <p style="padding:15px">Temukan teman dan konten menarik.</p>
+</section>
+</div>
+
+<nav class="bottom">
+ <button class="active" onclick="showPage('home',this)">⌂</button>
+ <button onclick="showPage('explore',this)">⌕</button>
+ <button onclick="showPage('upload',this)">⊕</button>
+ <button onclick="showPage('activity',this)">♡</button>
+ <button onclick="showPage('profile',this)">♙</button>
+</nav>
+
+<script>
+let saved=[];
+function showPage(id,btn){
+ document.querySelectorAll('.page>section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+function like(btn){
+ btn.textContent=btn.textContent==='♡'?'♥':'♡';
+ btn.style.color=btn.textContent==='♥'?'#e63872':'inherit';
+}
+function comment(){let c=prompt('Tulis komentar kamu:');if(c)alert('Komentar demo: '+c)}
+function sharePost(){if(navigator.share){navigator.share({title:'IKAMAYU',text:'Lihat postingan ini di IKAMAYU'})}else{alert('Bagikan IKAMAYU kepada temanmu!')}}
+function savePost(btn){
+ btn.textContent=btn.textContent==='♧'?'✓':'♧';
+ alert('Status simpan demo diperbarui.');
+}
+function publish(){
+ const file=document.getElementById('mediaInput').files[0];
+ const caption=document.getElementById('captionInput').value;
+ if(!file){alert('Pilih foto atau video dahulu.');return}
+ const url=URL.createObjectURL(file);
+ const post=document.createElement('article');
+ post.className='post';
+ const media=file.type.startsWith('video')?
+ `<video class="postmedia" src="${url}" controls></video>`:
+ `<img class="postmedia" src="${url}">`;
+ post.innerHTML=`<div class="user"><img class="avatar" src="https://i.pravatar.cc/100?img=12"><div class="username">Pengguna IKAMAYU</div></div>${media}<div class="actions"><button onclick="like(this)">♡</button><button onclick="comment()">♧</button><button onclick="sharePost()">➤</button></div><div class="caption"><b>Pengguna IKAMAYU</b> ${caption.replace(/[&<>"']/g,'')}</div>`;
+ document.getElementById('feed').prepend(post);
+ document.getElementById('myGrid').insertAdjacentHTML('beforeend',`<img src="${file.type.startsWith('image')?url:'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400'}">`);
+ document.getElementById('mediaInput').value='';
+ document.getElementById('captionInput').value='';
+ alert('Postingan ditambahkan di perangkat ini!');
+ showPage('home');
+}
+function editProfile(){let n=prompt('Masukkan nama profil baru:');if(n)document.querySelector('.profile h2').textContent=n}
+</script>
+</body>
+</html>
